@@ -1,0 +1,39 @@
+{% extends "main/base.jinja" %}
+{# modals #}
+{% include "partials/account/modal_account.jinja" %}
+{% include "partials/modal_article.jinja" %}
+{% block content %}
+<div class="container">
+    {# User Details Section #}
+    {% include "partials/account/user_detail.jinja" %}
+    {# User Articles Section #}
+    {% if current_user.is_admin %}
+      {% include "partials/account/user_articles.jinja" %}
+    {% endif %}
+
+</div>
+<script src="{{ url_for('static', filename='js/modal_article.js') }}"></script>
+{% endblock content %}
+
+<!-- Modal -->
+                                            <div class="modal fade" id="articleModal" tabindex="-1"
+                                                 aria-labelledby="articleModalLabel" aria-hidden="true">
+                                                <div class="modal-dialog">
+                                                    <div class="modal-content ss">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title" id="articleModalLabel">حذف
+                                                                المقالة</h5>
+                                                            <button type="button" class="btn-close"
+                                                                    data-bs-dismiss="modal" aria-label="Close"></button>
+                                                        </div>
+                                                        <div class="modal-body overflow-auto"></div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-sm btn-secondary"
+                                                                    data-bs-dismiss="modal">اغلاق
+                                                            </button>
+                                                            <a href="{{ url_for('article_controller.article_delete', id=article.id) }}" class="btn btn-sm btn-danger" id="delBtn"
+                                                               role="button">حذف</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
